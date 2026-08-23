@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lutra Support</title>
+<style>
+  :root {
+    --bg: #FAF6EF;
+    --card: #FFFFFF;
+    --text: #2B2119;
+    --muted: #6B5D4F;
+    --accent: #0A84FF;
+    --border: #E7DDCC;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1C1712;
+      --card: #241E17;
+      --text: #F5EFE6;
+      --muted: #B8AA98;
+      --accent: #4DA3FF;
+      --border: #3A2F24;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .emoji {
+    font-size: 48px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 28px;
+    margin: 0 0 8px;
+  }
+  .tagline {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+  .faq-item {
+    margin-bottom: 18px;
+  }
+  .faq-item:last-child {
+    margin-bottom: 0;
+  }
+  .faq-item dt {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .faq-item dd {
+    margin: 0;
+    color: var(--muted);
+  }
+  .contact {
+    text-align: center;
+  }
+  .contact p {
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 999px;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 40px;
+  }
+  .lang-switch {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .lang-switch button {
+    font: inherit;
+    color: var(--muted);
+    background: none;
+    cursor: pointer;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin: 0 4px;
+  }
+  .lang-switch button[aria-pressed="true"] {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  [data-lang="fr"] { display: none; }
+  html[data-active="fr"] [data-lang="fr"] { display: block; }
+  html[data-active="fr"] [data-lang="en"] { display: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="lang-switch">
+      <button id="btn-en" aria-pressed="true" onclick="setLang('en')">English</button>
+      <button id="btn-fr" aria-pressed="false" onclick="setLang('fr')">Français</button>
+    </div>
+
+    <div data-lang="en">
+      <header>
+        <div class="emoji">🦦</div>
+        <h1>Lutra Support</h1>
+        <p class="tagline">Hydration tracking with a friendly otter companion.</p>
+      </header>
+
+      <div class="card">
+        <h2>FAQ</h2>
+        <dl>
+          <div class="faq-item">
+            <dt>What is Lutra?</dt>
+            <dd>Lutra is a water and hydration tracker for iPhone and iPad. Log your drinks in one tap, follow your daily goal, and watch your otter react to your progress.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>Is Lutra free?</dt>
+            <dd>Yes. Logging, your daily goal, reminders, widgets, and medals are all free, with 30 days of history. Lutra Pro unlocks your full history, more drink types, and extra customization for your otter.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>Does Lutra sync across my devices?</dt>
+            <dd>Yes, automatically. Your data syncs between your iPhone and iPad through your own iCloud account.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>Where is my data stored?</dt>
+            <dd>On your device and in your private iCloud account. Lutra does not use a separate server, and your data is never shared with third parties.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>I found a bug, or I have a suggestion. What do I do?</dt>
+            <dd>Send an email using the button below with as much detail as you can, including your device model and iOS version if it's a bug report.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="card contact">
+        <h2>Contact</h2>
+        <p>Questions, feedback, or an issue with the app? We'd love to hear from you.</p>
+        <a class="btn" href="mailto:Torriagency@gmail.com">Email Support</a>
+      </div>
+    </div>
+
+    <div data-lang="fr">
+      <header>
+        <div class="emoji">🦦</div>
+        <h1>Assistance Lutra</h1>
+        <p class="tagline">Le suivi d'hydratation avec une loutre pour compagnon.</p>
+      </header>
+
+      <div class="card">
+        <h2>Questions fréquentes</h2>
+        <dl>
+          <div class="faq-item">
+            <dt>C'est quoi, Lutra ?</dt>
+            <dd>Lutra est une app de suivi d'hydratation pour iPhone et iPad. Enregistrez vos boissons en un tap, suivez votre objectif quotidien, et regardez votre loutre réagir à vos progrès.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>Lutra est-elle gratuite ?</dt>
+            <dd>Oui. Le suivi, l'objectif quotidien, les rappels, les widgets et les médailles sont gratuits, avec 30 jours d'historique. Lutra Pro débloque l'historique complet, plus de types de boissons, et davantage de personnalisation pour votre loutre.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>Lutra se synchronise-t-elle entre mes appareils ?</dt>
+            <dd>Oui, automatiquement. Vos données se synchronisent entre votre iPhone et votre iPad via votre propre compte iCloud.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>Où sont stockées mes données ?</dt>
+            <dd>Sur votre appareil et dans votre compte iCloud privé. Lutra n'utilise pas de serveur séparé, et vos données ne sont jamais partagées avec des tiers.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>J'ai trouvé un bug ou une suggestion, je fais quoi ?</dt>
+            <dd>Envoyez un email via le bouton ci-dessous avec le plus de détails possible, y compris le modèle de votre appareil et la version d'iOS s'il s'agit d'un bug.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="card contact">
+        <h2>Contact</h2>
+        <p>Une question, un retour, ou un souci avec l'app ? On est preneurs.</p>
+        <a class="btn" href="mailto:Torriagency@gmail.com">Contacter le support</a>
+      </div>
+    </div>
+
+    <footer>
+      Lutra &middot; Torri Agency
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.setAttribute('data-active', lang);
+      document.documentElement.setAttribute('lang', lang);
+      document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en');
+      document.getElementById('btn-fr').setAttribute('aria-pressed', lang === 'fr');
+      try { localStorage.setItem('lutra-support-lang', lang); } catch (e) {}
+    }
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('lutra-support-lang'); } catch (e) {}
+      var lang = saved || (navigator.language && navigator.language.startsWith('fr') ? 'fr' : 'en');
+      setLang(lang);
+    })();
+  </script>
+</body>
+</html>
